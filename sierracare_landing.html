@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SierraCare – Digital Health for Sierra Leone</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green:    #1B6B4A;
+    --lime:     #A8D832;
+    --gold:     #F5C842;
+    --cream:    #F9F4EC;
+    --dark:     #0E2118;
+    --mid:      #2D5A3D;
+    --text:     #1A2E20;
+    --muted:    #6B8C74;
+    --white:    #FFFFFF;
+    --radius:   14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(249,244,236,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(27,107,74,.12);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--green);
+    letter-spacing: -.02em;
+  }
+  .logo span { color: var(--lime); }
+  nav ul { display: flex; gap: 2rem; list-style: none; }
+  nav ul a { text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--text); transition: color .2s; }
+  nav ul a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: var(--white);
+    padding: .55rem 1.4rem; border-radius: 50px;
+    font-size: .85rem; font-weight: 600; text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--mid); transform: translateY(-1px); }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--green); border-radius: 2px; transition: .3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 5% 4rem;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(168,216,50,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(27,107,74,.1); border: 1px solid rgba(27,107,74,.2);
+    padding: .4rem 1rem; border-radius: 50px;
+    font-size: .78rem; font-weight: 600; color: var(--green);
+    margin-bottom: 1.5rem; letter-spacing: .04em; text-transform: uppercase;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge::before { content: '🌍'; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--dark);
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero h1 em { color: var(--green); font-style: normal; }
+  .hero p {
+    margin-top: 1.2rem; font-size: 1.05rem; line-height: 1.75;
+    color: var(--muted); max-width: 480px;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-actions {
+    margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--green); color: var(--white);
+    padding: .85rem 2rem; border-radius: 50px;
+    font-weight: 600; font-size: .95rem; text-decoration: none;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(27,107,74,.3);
+  }
+  .btn-primary:hover { background: var(--mid); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(27,107,74,.35); }
+  .btn-outline {
+    border: 2px solid var(--green); color: var(--green);
+    padding: .85rem 2rem; border-radius: 50px;
+    font-weight: 600; font-size: .95rem; text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .btn-outline:hover { background: var(--green); color: var(--white); }
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    animation: fadeUp .8s .2s ease both;
+  }
+  .card-stat {
+    background: var(--white); border-radius: var(--radius);
+    padding: 1.5rem; box-shadow: 0 2px 20px rgba(0,0,0,.06);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .card-stat:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,.1); }
+  .card-stat:nth-child(2) { margin-top: 1.5rem; }
+  .card-stat:nth-child(4) { margin-top: -1.5rem; background: var(--green); color: var(--white); }
+  .card-stat:nth-child(4) .stat-label { color: rgba(255,255,255,.7); }
+  .stat-icon { font-size: 1.8rem; margin-bottom: .7rem; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--green); }
+  .card-stat:nth-child(4) .stat-number { color: var(--lime); }
+  .stat-label { font-size: .8rem; font-weight: 500; color: var(--muted); margin-top: .3rem; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 5%; }
+  .section-tag {
+    display: inline-block; font-size: .75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em; color: var(--green);
+    background: rgba(27,107,74,.08); padding: .3rem .9rem; border-radius: 50px;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700;
+    color: var(--dark); line-height: 1.2;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; margin-top: .8rem; max-width: 560px; }
+
+  /* ── PROBLEM ── */
+  .problem { background: var(--dark); }
+  .problem .section-tag { color: var(--lime); background: rgba(168,216,50,.12); }
+  .problem .section-title { color: var(--white); }
+  .problem .section-sub { color: rgba(255,255,255,.6); }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .problem-items { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .problem-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.2rem; border-radius: var(--radius);
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+    transition: background .2s;
+  }
+  .problem-item:hover { background: rgba(168,216,50,.08); }
+  .pi-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: .1rem; }
+  .pi-title { font-weight: 600; color: var(--white); margin-bottom: .3rem; }
+  .pi-text { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+  .problem-quote {
+    background: rgba(168,216,50,.1); border-left: 4px solid var(--lime);
+    padding: 2rem; border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--white); font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; line-height: 1.5; font-style: italic;
+  }
+  .problem-quote cite { display: block; margin-top: 1rem; font-style: normal; font-size: .8rem; font-family: 'DM Sans', sans-serif; color: var(--lime); font-weight: 600; }
+
+  /* ── SOLUTION / FEATURES ── */
+  .features-header { text-align: center; margin-bottom: 3.5rem; }
+  .features-header .section-sub { margin: .8rem auto 0; }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .feature-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 2rem; border: 1px solid rgba(0,0,0,.07);
+    box-shadow: 0 2px 16px rgba(0,0,0,.04);
+    transition: transform .3s, box-shadow .3s;
+    position: relative; overflow: hidden;
+  }
+  .feature-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--lime));
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .feature-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(0,0,0,.1); }
+  .feature-card:hover::after { transform: scaleX(1); }
+  .fc-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .fc-title { font-weight: 700; font-size: 1.05rem; color: var(--dark); margin-bottom: .5rem; }
+  .fc-text { font-size: .88rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── SDG ── */
+  .sdg { background: var(--green); }
+  .sdg .section-title { color: var(--white); }
+  .sdg .section-sub { color: rgba(255,255,255,.7); }
+  .sdg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .sdg-tags { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .sdg-tag {
+    padding: .6rem 1.2rem; border-radius: 50px; font-size: .82rem; font-weight: 600;
+    border: 2px solid rgba(255,255,255,.3); color: var(--white);
+    background: rgba(255,255,255,.08); cursor: default;
+    transition: background .2s;
+  }
+  .sdg-tag:hover { background: rgba(255,255,255,.2); }
+  .sdg-tag.primary { background: var(--lime); color: var(--dark); border-color: var(--lime); }
+  .sdg-visual {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  }
+  .sdg-box {
+    aspect-ratio: 1; border-radius: 12px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 1rem;
+    text-align: center; font-weight: 700; font-size: .9rem;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+    transition: transform .2s;
+  }
+  .sdg-box:hover { transform: scale(1.05); }
+  .sdg-box .sdg-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--lime); }
+  .sdg-box .sdg-name { font-size: .72rem; color: rgba(255,255,255,.75); margin-top: .3rem; line-height: 1.3; }
+
+  /* ── USERS ── */
+  .users-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .user-card {
+    text-align: center; padding: 2rem 1.5rem;
+    border-radius: var(--radius); background: var(--white);
+    border: 1px solid rgba(0,0,0,.06); box-shadow: 0 2px 16px rgba(0,0,0,.04);
+    transition: transform .3s;
+  }
+  .user-card:hover { transform: translateY(-4px); }
+  .user-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+  .user-name { font-weight: 700; font-size: 1rem; color: var(--dark); margin-bottom: .4rem; }
+  .user-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--mid) 100%);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; top: -60%; left: 50%; transform: translateX(-50%);
+    width: 80%; height: 200%; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(168,216,50,.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cta-section .section-title { color: var(--white); }
+  .cta-section p { color: rgba(255,255,255,.65); font-size: 1rem; margin: 1rem auto 2.5rem; max-width: 520px; line-height: 1.7; }
+  .cta-btn {
+    background: var(--lime); color: var(--dark);
+    padding: 1rem 2.5rem; border-radius: 50px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    display: inline-block; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 24px rgba(168,216,50,.4);
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(168,216,50,.5); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,.5);
+    padding: 2.5rem 5%; text-align: center;
+    font-size: .82rem; border-top: 1px solid rgba(255,255,255,.06);
+  }
+  footer strong { color: var(--lime); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE: TABLET ── */
+  @media (max-width: 900px) {
+    nav ul, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero { grid-template-columns: 1fr; padding: 4rem 5% 3rem; }
+    .hero-visual { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .hero-visual .card-stat:nth-child(2),
+    .hero-visual .card-stat:nth-child(4) { margin-top: 0; }
+    .problem-grid,
+    .sdg-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .users-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── RESPONSIVE: MOBILE ── */
+  @media (max-width: 560px) {
+    nav { padding: 0 4%; }
+    .hero { padding: 3rem 4% 2.5rem; }
+    .hero h1 { font-size: 2rem; }
+    section { padding: 4rem 4%; }
+    .features-grid { grid-template-columns: 1fr; }
+    .users-grid { grid-template-columns: 1fr; }
+    .sdg-visual { grid-template-columns: repeat(3,1fr); }
+    .hero-visual { grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .hero-visual .card-stat:nth-child(2),
+    .hero-visual .card-stat:nth-child(4) { margin-top: 0; }
+    .card-stat { padding: 1rem; }
+    .stat-number { font-size: 1.5rem; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-outline { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Sierra<span>Care</span></div>
+  <ul>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#features">Solution</a></li>
+    <li><a href="#sdg">SDGs</a></li>
+    <li><a href="#users">Who It Helps</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Get Access</a>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Digital Public Good · Sierra Leone</div>
+    <h1>Bringing <em>Quality Healthcare</em> to Every Corner of Sierra Leone</h1>
+    <p>SierraCare is a free, open-source digital health platform connecting patients to clinics, teleconsultations, and medicine information — even in areas with low connectivity.</p>
+    <div class="hero-actions">
+      <a href="#features" class="btn-primary">Explore the Platform</a>
+      <a href="#sdg" class="btn-outline">SDG Alignment</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="card-stat">
+      <div class="stat-icon">🏥</div>
+      <div class="stat-number">73%</div>
+      <div class="stat-label">Rural population lacking easy clinic access</div>
+    </div>
+    <div class="card-stat">
+      <div class="stat-icon">📱</div>
+      <div class="stat-number">3.2M</div>
+      <div class="stat-label">Mobile users reachable via USSD &amp; web</div>
+    </div>
+    <div class="card-stat">
+      <div class="stat-icon">💊</div>
+      <div class="stat-number">60%</div>
+      <div class="stat-label">Preventable deaths due to late diagnosis</div>
+    </div>
+    <div class="card-stat">
+      <div class="stat-icon">✅</div>
+      <div class="stat-number">Free</div>
+      <div class="stat-label">Always open-source &amp; free to use</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="problem-grid">
+    <div>
+      <span class="section-tag">The Problem</span>
+      <h2 class="section-title">Healthcare in Sierra Leone is Broken</h2>
+      <p class="section-sub">Millions of Sierra Leoneans face life-threatening barriers when trying to access even basic medical services.</p>
+      <div class="problem-items">
+        <div class="problem-item">
+          <div class="pi-icon">📍</div>
+          <div>
+            <div class="pi-title">Distance &amp; Transport</div>
+            <div class="pi-text">Rural communities travel hours to reach the nearest clinic, often arriving too late for effective treatment.</div>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="pi-icon">📋</div>
+          <div>
+            <div class="pi-title">No Medical Records</div>
+            <div class="pi-text">Paper-based or absent patient records lead to misdiagnosis and repeated, costly tests.</div>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="pi-icon">💰</div>
+          <div>
+            <div class="pi-title">Out-of-Pocket Costs</div>
+            <div class="pi-text">Hidden fees deter families from seeking care until conditions become emergencies.</div>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="pi-icon">🌐</div>
+          <div>
+            <div class="pi-title">Information Gap</div>
+            <div class="pi-text">No reliable source to check symptoms, medicines, or nearby health facilities — especially offline.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <blockquote class="problem-quote">
+        "A mother in Kono District should have the same access to a doctor as a mother in Freetown."
+        <cite>— SierraCare Mission Statement</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-header">
+    <span class="section-tag">The Solution</span>
+    <h2 class="section-title">What SierraCare Offers</h2>
+    <p class="section-sub">Six core modules designed for the real-world constraints of Sierra Leonean communities.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="fc-icon">🔍</div>
+      <div class="fc-title">Symptom Checker</div>
+      <div class="fc-text">AI-assisted, offline-capable symptom checker in English and Krio. Guides users to the right care level — home, clinic, or emergency.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🏥</div>
+      <div class="fc-title">Clinic Finder</div>
+      <div class="fc-text">Locate the nearest government and private health facilities with live availability status, directions, and contact info.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">📹</div>
+      <div class="fc-title">Teleconsultation</div>
+      <div class="fc-text">Low-bandwidth video and text consultations with registered Sierra Leonean doctors. No travel required.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">📂</div>
+      <div class="fc-title">Digital Health Records</div>
+      <div class="fc-text">Secure personal health profiles accessible by the patient and shared (with consent) to any health provider.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">💊</div>
+      <div class="fc-title">Medicine Database</div>
+      <div class="fc-text">Search generic and brand medicines for dosage, interactions, and legitimate local pharmacies carrying them.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🔔</div>
+      <div class="fc-title">Health Alerts</div>
+      <div class="fc-text">Community-level outbreak alerts and vaccination reminders pushed via SMS and in-app to keep families prepared.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SDG ALIGNMENT -->
+<section class="sdg" id="sdg">
+  <div class="sdg-grid">
+    <div>
+      <span class="section-tag" style="color:var(--lime);background:rgba(168,216,50,.12);">SDG Alignment</span>
+      <h2 class="section-title">Contributing to Global Goals</h2>
+      <p class="section-sub">SierraCare directly advances four Sustainable Development Goals, making it a true Digital Public Good.</p>
+      <div class="sdg-tags">
+        <span class="sdg-tag primary">SDG 3 — Good Health</span>
+        <span class="sdg-tag">SDG 1 — No Poverty</span>
+        <span class="sdg-tag">SDG 10 — Reduced Inequalities</span>
+        <span class="sdg-tag">SDG 17 — Partnerships</span>
+      </div>
+    </div>
+    <div class="sdg-visual">
+      <div class="sdg-box">
+        <div class="sdg-num">3</div>
+        <div class="sdg-name">Good Health &amp; Well-Being</div>
+      </div>
+      <div class="sdg-box">
+        <div class="sdg-num">1</div>
+        <div class="sdg-name">No Poverty</div>
+      </div>
+      <div class="sdg-box">
+        <div class="sdg-num">4</div>
+        <div class="sdg-name">Quality Education</div>
+      </div>
+      <div class="sdg-box">
+        <div class="sdg-num">10</div>
+        <div class="sdg-name">Reduced Inequalities</div>
+      </div>
+      <div class="sdg-box">
+        <div class="sdg-num">9</div>
+        <div class="sdg-name">Industry &amp; Innovation</div>
+      </div>
+      <div class="sdg-box">
+        <div class="sdg-num">17</div>
+        <div class="sdg-name">Partnerships for Goals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGET USERS -->
+<section id="users">
+  <div style="text-align:center;">
+    <span class="section-tag">Target Users</span>
+    <h2 class="section-title">Built for Everyone in Sierra Leone</h2>
+    <p class="section-sub" style="margin:0 auto;">SierraCare is designed for four key user groups across the healthcare ecosystem.</p>
+  </div>
+  <div class="users-grid">
+    <div class="user-card">
+      <div class="user-icon">👨‍👩‍👧</div>
+      <div class="user-name">Patients &amp; Families</div>
+      <div class="user-desc">Individuals and households seeking health guidance, clinic access, and affordable care, especially in rural areas.</div>
+    </div>
+    <div class="user-card">
+      <div class="user-icon">👩‍⚕️</div>
+      <div class="user-name">Healthcare Workers</div>
+      <div class="user-desc">Nurses, doctors, and community health workers using digital records and alert tools to improve patient outcomes.</div>
+    </div>
+    <div class="user-card">
+      <div class="user-icon">🏛️</div>
+      <div class="user-name">Government &amp; NGOs</div>
+      <div class="user-desc">Ministry of Health and partner organisations using aggregate data to plan resources and respond to outbreaks.</div>
+    </div>
+    <div class="user-card">
+      <div class="user-icon">💻</div>
+      <div class="user-name">Developers &amp; Researchers</div>
+      <div class="user-desc">Open-source contributors and academics who can extend, localise, and study the platform under an open licence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <span class="section-tag" style="color:var(--lime);background:rgba(168,216,50,.12);">Join the Movement</span>
+  <h2 class="section-title">Help Build a Healthier Sierra Leone</h2>
+  <p>SierraCare is open-source and community-driven. Whether you are a developer, health worker, or citizen — your contribution matters.</p>
+  <a href="#" class="cta-btn">Get Early Access →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <strong>SierraCare</strong> — A Digital Public Good for Sierra Leone &nbsp;|&nbsp; DCOMP204 Web Design 1, Assignment 2 &nbsp;|&nbsp; Limkokwing University of Creative Technology, Sierra Leone</p>
+</footer>
+
+</body>
+</html>
